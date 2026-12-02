@@ -1,0 +1,76 @@
+---
+import '@styles/globals.css';
+import '@fontsource/league-gothic';
+import '@styles/globals.css';
+import '@styles/style.css';
+import '@fontsource/jetbrains-mono';
+import '@fontsource/antonio';
+import '@fontsource/shippori-mincho';
+import Head from '@components/head1.astro';
+import Head2 from '@components/head2.astro';
+---
+
+<div class="p-4 flex flex-col gap-3 max-w-500">
+    <Head />
+    <Head2 />
+    <slot />
+</div>
+<script>
+    import {
+        setAliveFrom,
+        setRtt,
+        setQuic,
+        setHelloLen,
+        setDeliveryRate,
+        drawCircle,
+        getPerformance,
+        setDOMHeartbeat,
+        setDOMTime,
+        setSyncRate,
+        setSyncStatus,
+        setTransferSize,
+        setTTFB,
+    } from '@scripts/main';
+    import { getVisitorId } from '@scripts/utils';
+    getPerformance();
+    const heartbeatInterval = 5000; // 5 seconds in ms
+    async function sync() {
+        await setDOMHeartbeat();
+        setDOMTime('local', 'utc');
+        const percentage = setSyncRate('syncrate', heartbeatInterval);
+        setSyncStatus('syncstatus', percentage);
+        drawCircle('circle', percentage);
+    }
+    setTTFB('ttfb');
+    setTransferSize('transfer');
+    sync();
+    setInterval(sync, heartbeatInterval);
+    // posting location for telemetry
+    fetch('api/server-info', {
+        method: 'POST',
+        headers: {
+            'X-Visitor-Key': getVisitorId(),
+        },
+    });
+    // setting the head component
+    const [
+        serverInfoResponse,
+        // coloResponse
+    ] = await Promise.all([
+        fetch('/api/server-info'),
+        // fetch('/api/colo'),
+    ]);
+    const [
+        serverInfo,
+        // colo
+    ] = (await Promise.all([
+        serverInfoResponse.json(),
+        // coloResponse.json(),
+    ])) as any[];
+
+    setAliveFrom('started', serverInfo.startedAt);
+    setRtt('rtt', serverInfo.clientTcpRtt);
+    setQuic('quic', serverInfo.clientQuicRtt);
+    setHelloLen('hello-len', serverInfo.tlsClientHelloLength);
+    setDeliveryRate('delivery-rate', serverInfo.deliveryRate);
+</script>

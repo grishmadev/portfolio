@@ -1,10 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import DualCover from '@layouts/dualCover.astro';
+import Heading from '@components/heading1.astro';
+import ProjectBlock from './project-block.astro';
+const projects = await getCollection('projects');
 ---
 
 <DualCover>
-  <div class="">
-    <img src="/snow_leopard.webp" />
+  <div class="max-w-150 w-full flex-1 min-w-120">
+    <img src="/snow_leopard.webp" class="rounded w-full object-cover h-full" />
   </div>
-  <div></div>
+  <div class="max-w-220 min-w-120 w-full gap-2 flex flex-col flex-1">
+    <Heading>Projects [ 專案 ]</Heading>
+    {projects.map((p) => (
+      <ProjectBlock info={{ ...p.data, body: p.body }} />
+    ))}
+  </div>
 </DualCover>

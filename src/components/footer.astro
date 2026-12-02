@@ -1,0 +1,23 @@
+---
+import ContactIcon from '@components/contact-icon.astro';
+import { siGithub, siProtonmail, siTextual } from 'simple-icons';
+---
+
+<div class="flex gap-2 w-full justify-center items-stretch p-0">
+    <div class="min-w-80 max-w-100 w-full bg-(--primary-blue) p-4">
+        <span class="text-xl font-bold">Comms [ 溝通 ]</span>
+    </div>
+    <div class="flex gap-2 h-full square justify-center items-center">
+        <ContactIcon
+            href="https://github.com/grishmadev"
+            title="GitHub"
+            icon={siGithub}
+        />
+        <ContactIcon
+            href="mailto:grishmadev@proton.me"
+            title="Proton Mail"
+            icon={siProtonmail}
+        />
+        <ContactIcon href="/blogs" title="Website" text="Blogs" />
+    </div>
+</div>

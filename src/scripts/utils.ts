@@ -1,3 +1,22 @@
+import { z } from "astro/zod";
+
+const ProjectSchema = z.object({
+  image: z.optional(z.string()),
+  title: z.string(),
+  description: z.string(),
+  stack: z.array(z.string()),
+  link: z.url(),
+});
+
+const BlogSchema = z.object({
+  title: z.string(),
+  date: z.string(),
+  summary: z.string(),
+});
+
+
+export const types = { ProjectSchema, BlogSchema };
+
 // time is in milliseconds
 export function processDuration(time: number): string {
   if (time > 1000) return (time / 1000).toFixed(2) + 's';
