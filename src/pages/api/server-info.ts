@@ -2,7 +2,7 @@ import type { ViewLocation } from '@lib/data';
 import { getColoMap } from '@lib/tracker';
 import { insertViewerLocation } from '@lib/utils';
 import type { APIRoute } from 'astro';
-const started = new Date();
+const started = Date.now();
 
 export const GET: APIRoute = async ({ request }) => {
   const cf = (
