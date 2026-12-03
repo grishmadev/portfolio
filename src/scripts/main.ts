@@ -95,7 +95,7 @@ export function setTransferSize(id: string) {
   elem.innerHTML = 'Total Transfer: ' + processSize(perf.transferSize);
 }
 
-export function setAliveFrom(id: string, date: number) {
+export function setAliveFrom(id: string, date: Date) {
   const elem = document.getElementById(id) as HTMLElement;
   const from = new Date(date).toLocaleString('en-GB', {
     hour12: false,

@@ -5,7 +5,6 @@ import type { z } from 'astro/zod';
 const { info } = Astro.props as {
     info: z.infer<typeof types.ExperienceSchema> & { body: string };
 };
-console.log('info: ', info);
 const name = info.title;
 const image = info.image ?? `/polar_bear2.webp`;
 ---
