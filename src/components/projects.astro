@@ -7,10 +7,10 @@ const projects = await getCollection('projects');
 ---
 
 <DualCover>
-  <div class="max-w-150 w-full flex-1 min-w-120">
+  <div class="hidden lg:block max-w-150 w-full flex-1 min-w-120">
     <img src="/snow_leopard.webp" class="rounded w-full object-cover h-full" />
   </div>
-  <div class="max-w-220 min-w-120 w-full gap-2 flex flex-col flex-1">
+  <div class="max-w-220 lg:min-w-120 w-full gap-2 flex flex-col flex-1">
     <Heading>Projects [ 專案 ]</Heading>
     {projects.map((p) => (
       <ProjectBlock info={{ ...p.data, body: p.body }} />

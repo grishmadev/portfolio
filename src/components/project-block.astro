@@ -10,12 +10,14 @@ const name =
     info.title.toLowerCase();
 const image =
     info.image ?? `https://opengraph.githubassets.com/1/grishmadev/${name}`;
-console.log('project info', info, name, image);
 ---
 
-<div class="flex gap-2">
-    <img src={image} class="rounded w-full object-cover h-full max-w-80" />
-    <div class="flex flex-col">
+<div class="flex gap-2 flex-wrap justify-center">
+    <img
+        src={image}
+        class="rounded w-full object-cover h-full lg:not-even:max-w-80"
+    />
+    <div class="flex flex-col flex-1">
         <div class="flex flex-col gap-1 flex-1 h-full">
             <span class="text-xl font-bold">{info.title}</span>
             <span>{info.description}</span>
@@ -26,15 +28,17 @@ console.log('project info', info, name, image);
                     </span>
                 ))}
             </div>
-            <span class="opacity-75 text-xs font-[jetbrains_mono]">
-                {info.body}
-            </span>
+            {info.body && (
+                <span class="opacity-75 text-xs font-[jetbrains_mono]">
+                    {info.body}
+                </span>
+            )}
         </div>
         <div class="flex justify-end mt-2">
             <a
                 href={info.link}
                 target="_blank"
-                class="styled-button bg-(--primary-blue) rounded p-4 cursor-pointer text-center"
+                class="w-full lg:w-fit styled-button bg-(--primary-blue) rounded p-4 cursor-pointer text-center"
             >
                 Visit Project
             </a>

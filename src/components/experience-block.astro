@@ -1,0 +1,29 @@
+---
+import type { types } from '@scripts/utils';
+import type { z } from 'astro/zod';
+
+const { info } = Astro.props as {
+    info: z.infer<typeof types.ExperienceSchema> & { body: string };
+};
+console.log('info: ', info);
+const name = info.title;
+const image = info.image ?? `/polar_bear2.webp`;
+---
+
+<div class="flex gap-2 flex-wrap justify-center">
+    <img src={image} class="rounded w-full object-cover h-full lg:max-w-80" />
+    <div class="flex flex-col flex-1">
+        <div class="flex-col lg:flex-row flex w-full h-fit justify-between text-xl font-bold">
+            <span>{name}</span>
+            <span class="font-[jetbrains_mono] text-xs opacity-50">
+                {info.start} - {info.end}
+            </span>
+        </div>
+        <span class="font-[jetbrains_mono]">{info.description}</span>
+        {info.body && (
+            <span class="opacity-75 text-xs font-[jetbrains_mono]">
+                {info.body}
+            </span>
+        )}
+    </div>
+</div>

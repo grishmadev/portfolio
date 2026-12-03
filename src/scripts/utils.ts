@@ -1,21 +1,31 @@
 import { z } from "astro/zod";
 
+
+const ExperienceSchema = z.object({
+  image: z.optional(z.string()),
+  title: z.string(),
+  description: z.string(),
+  start: z.string(),
+  end: z.string()
+});
+
 const ProjectSchema = z.object({
   image: z.optional(z.string()),
   title: z.string(),
   description: z.string(),
+  link: z.string(),
   stack: z.array(z.string()),
-  link: z.url(),
-});
+})
 
 const BlogSchema = z.object({
   title: z.string(),
+  image: z.optional(z.string()),
   date: z.string(),
   summary: z.string(),
 });
 
 
-export const types = { ProjectSchema, BlogSchema };
+export const types = { ExperienceSchema, ProjectSchema, BlogSchema };
 
 // time is in milliseconds
 export function processDuration(time: number): string {
@@ -43,4 +53,10 @@ export function getVisitorId(): string {
   }
 
   return id;
+}
+
+export function getBlogSlug(id: string): string {
+  return id
+    .replace(/^src\/content\/blogs\//, "")
+    .replace(/\.md$/, "");
 }

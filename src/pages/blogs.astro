@@ -3,13 +3,11 @@ import Main from '@layouts/mainLayout1.astro';
 import Heading from '@components/heading1.astro';
 import Blog from '@components/blog.astro';
 import { getCollection } from 'astro:content';
+import { getBlogSlug } from '@scripts/utils';
+
 const blogs = await getCollection('blogs');
 ---
 
-<link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search"
-/>
 <Main>
     <Heading>
         <form
@@ -19,29 +17,70 @@ const blogs = await getCollection('blogs');
             <input
                 type="text"
                 placeholder="Search blogs..."
-                class="text-xs font-[jetbrains_mono] w-full max-w-100 min-w-80 p-2 px-4 rounded-full focus:ring-2 bg-[rgba(0,0,0,0.1)] focus:ring-(--primary-orange) focus:outline-none"
+                class="text-xs font-[jetbrains_mono] w-full max-w-100 flex-1 p-2 px-4 rounded-full focus:ring-2 bg-[rgba(0,0,0,0.1)] focus:ring-(--primary-orange) focus:outline-none"
             />
-            <span
-                id="submit"
-                class="material-symbols-outlined h-full aspect-square p-1 rounded-full bg-[rgba(0,0,0,0.2)] cursor-pointer"
+            <button
+                type="submit"
+                class="text-xs font-[jetbrains_mono] h-fit p-1 bg-[rgba(0,0,0,0.2)] cursor-pointer flex justify-center align-center items-center"
             >
-                search
-            </span>
+                Search
+            </button>
         </form>
     </Heading>
-    {blogs.map((blog) => (
-        <Blog info={{ ...blog.data, body: blog.body }} />
-    ))}
+
+    {blogs.length > 0 ? (
+        <div id="blog-list">
+            {blogs.map((blog) => {
+                const slug = getBlogSlug(blog.id);
+                const searchText =
+                    `${blog.data.title ?? ''} ${blog.data.summary ?? ''} ${blog.body ?? ''}`.toLowerCase();
+                return (
+                    <div data-blog-item data-search={searchText}>
+                        <Blog
+                            id={slug}
+                            info={{ ...blog.data, body: blog.body }}
+                        />
+                    </div>
+                );
+            })}
+            <p
+                id="no-results"
+                class="hidden w-full font-[jetbrains_mono] text-center opacity-50 py-4"
+            >
+                No matching blogs.
+            </p>
+        </div>
+    ) : (
+        <p class="w-full font-[jetbrains_mono] text-center opacity-50 h-full">
+            No blogs yet.
+        </p>
+    )}
 </Main>
+
 <script>
-    const form = document.getElementById('search-form') as HTMLFormElement;
-    form.addEventListener('submit', (e) => {
+    const form = document.getElementById(
+        'search-form',
+    ) as HTMLFormElement | null;
+    const input = form?.querySelector(
+        'input[type="text"]',
+    ) as HTMLInputElement | null;
+    const items = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-blog-item]'),
+    );
+    const noResults = document.getElementById('no-results');
+
+    form?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const input = form.querySelector(
-            'input[type="text"]',
-        ) as HTMLInputElement;
-        console.log(`Searching for: ${input.value}`);
+        const query = input?.value.trim().toLowerCase() ?? '';
+
+        let visibleCount = 0;
+        for (const item of items) {
+            const haystack = item.dataset.search ?? '';
+            const match = query === '' || haystack.includes(query);
+            item.classList.toggle('hidden', !match);
+            if (match) visibleCount++;
+        }
+
+        noResults?.classList.toggle('hidden', visibleCount > 0);
     });
-    const submitButton = document.getElementById('submit') as HTMLSpanElement;
-    submitButton.addEventListener('click', () => form.submit());
 </script>

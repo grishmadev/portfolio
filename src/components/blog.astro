@@ -1,6 +1,34 @@
-<div class="p-4 flex w-full max-w-500">
-    <div class=""><!-- image goes here --></div>
-    <div class="flex-1">
-        <span>Heading</span>
+---
+import { types } from '@scripts/utils';
+import { z } from 'astro/zod';
+const { info, id } = Astro.props as {
+    info: z.infer<typeof types.BlogSchema> & {
+        body: string;
+    };
+    id: string;
+};
+---
+
+<div class="py-4 px-2 flex w-full flex-wrap max-w-500 gap-5 bg-[rgba(0,0,0,0.1)] dark:bg-[rgba(255,255,255,0.1)]">
+    <div class="max-w-100 min-w-75">
+        <img
+            src={info.image ?? '/polar_bear2.webp'}
+            alt={info.title}
+            class="rounded w-full object-cover h-full"
+        />
+    </div>
+    <div class="flex flex-col flex-1 justify-between">
+        <div class="flex w-full flex-1 flex-col gap-2">
+            <h2 class="text-xl font-bold">{info.title}</h2>
+            <p class="font-[jetbrains_mono]">{info.summary}</p>
+        </div>
+        <div class="flex w-full h-fit justify-end">
+            <a
+                href={`/blogs/${id}`}
+                class="styled-button bg-(--primary-blue) rounded shrink-0 flex items-center justify-center py-2 px-4 cursor-pointer text-center gap-2"
+            >
+                Read more
+            </a>
+        </div>
     </div>
 </div>

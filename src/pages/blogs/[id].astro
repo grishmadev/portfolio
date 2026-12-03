@@ -1,0 +1,31 @@
+---
+import '@styles/globals.css';
+import '@styles/blog.css';
+import Main from '@layouts/mainLayout1.astro';
+import { getCollection, render } from 'astro:content';
+import { getBlogSlug } from '@scripts/utils';
+
+export async function getStaticPaths() {
+    const posts = await getCollection('blogs');
+    return posts.map((post) => ({
+        params: { id: getBlogSlug(post.id) },
+        props: { post },
+    }));
+}
+
+const { id } = Astro.params;
+const posts = await getCollection('blogs');
+const post =
+    Astro.props.post ?? posts.find((entry) => getBlogSlug(entry.id) === id);
+
+if (!post) {
+    return new Response('Not found', { status: 404 });
+}
+
+const { Content } = await render(post);
+---
+
+<Main>
+    <span class="text-xl"></span>
+    <Content />
+</Main>

@@ -10,4 +10,9 @@ const projects = defineCollection({
     schema: types.ProjectSchema
 });
 
-export const collections = { blogs, projects };
+const experiences = defineCollection({
+    loader: glob({ pattern: "./src/content/experience/*.md" }),
+    schema: types.ExperienceSchema
+});
+
+export const collections = { blogs, projects, experiences };
